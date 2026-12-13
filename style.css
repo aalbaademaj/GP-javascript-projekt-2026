@@ -1,0 +1,213 @@
+/* ==============================
+   1. CSS VARIABLES
+================================= */
+
+:root {
+  --color-background: #f8f5f0;
+  --color-white: #ffffff;
+  --color-primary: #6b4b3e;
+  --color-secondary: #a68a78;
+  --color-text: #2f2925;
+  --color-light: #e8dfd5;
+
+  --font-main: Arial, sans-serif;
+}
+
+/* ==============================
+   2. RESET
+================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ==============================
+   3. HEADER – MOBILE FIRST
+================================= */
+
+.header {
+  width: 100%;
+  padding: 15px 20px;
+  background-color: var(--color-white);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* LOGO */
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.logo span {
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: var(--color-primary);
+}
+
+.logo small {
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: var(--color-secondary);
+}
+
+/* NAVIGATION */
+
+.navigation {
+  display: none;
+}
+
+/* HEADER ICONS */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.icon-button {
+  position: relative;
+  background: none;
+  border: none;
+  font-size: 19px;
+  color: var(--color-primary);
+}
+
+/* CART COUNTER */
+
+.cart-count {
+  position: absolute;
+  top: -9px;
+  right: -10px;
+
+  background-color: var(--color-primary);
+  color: var(--color-white);
+
+  font-size: 10px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ==============================
+   4. HERO SECTION – MOBILE FIRST
+================================= */
+
+.hero {
+  min-height: 450px;
+  padding: 70px 20px;
+
+  display: flex;
+  align-items: center;
+
+  background-color: var(--color-light);
+  position: relative;
+}
+
+.hero-content {
+  max-width: 100%;
+}
+
+.hero-subtitle {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--color-secondary);
+  margin-bottom: 15px;
+}
+
+.hero-content h1 {
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 500;
+  color: var(--color-primary);
+  margin-bottom: 20px;
+}
+
+.hero-description {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--color-text);
+  margin-bottom: 25px;
+}
+
+.hero-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 13px 20px;
+
+  background-color: var(--color-primary);
+  color: var(--color-white);
+
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.hero-button:hover {
+  background-color: var(--color-text);
+}
+
+/* HERO INDICATORS */
+
+.hero-indicators {
+  position: absolute;
+  bottom: 25px;
+  left: 20px;
+
+  display: flex;
+  gap: 10px;
+}
+
+.indicator {
+  width: 25px;
+  height: 3px;
+  border: none;
+  background-color: var(--color-secondary);
+}
+
+.indicator.active {
+  background-color: var(--color-primary);
+}
