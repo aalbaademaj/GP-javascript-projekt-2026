@@ -3,10 +3,193 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="style.css" />
-    <title>SIENTO</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <title>SIENTO | Hem & Inredning</title>
   </head>
   <body>
+    <!-- HEADER -->
+    <header class="header" id="home">
+      <a href="#home" class="logo">
+        <span>SIENTO</span>
+        <small>HEM & INREDNING</small>
+      </a>
+
+      <nav class="navigation">
+        <ul>
+          <li><a href="#home" class="active">Hem</a></li>
+          <li><a href="#products">Produkter</a></li>
+          <li><a href="#about">Om oss</a></li>
+          <li><a href="#contact">Kontakt</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button" aria-label="Favorites">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+
+        <button class="icon-button cart-button" aria-label="Shopping cart">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+      <!-- HERO SECTION -->
+      <section class="hero" id="hero">
+        <div class="hero-content">
+          <p class="hero-subtitle">SIENTO KOLLEKTIONEN</p>
+          <h1>Ett hem, genomtänkt in i minsta detalj.</h1>
+
+          <p class="hero-description">
+            Upptäck tidlös inredning för hemmets alla rum där funktion, skönhet
+            och komfort möts.
+          </p>
+
+          <a href="#products" class="hero-button">
+            Upptäck KOLLEKTIONEN
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="hero-indicators">
+          <button class="indicator active" aria-label="Bild 1"></button>
+          <button class="indicator" aria-label="Bild 2"></button>
+          <button class="indicator" aria-label="Bild 3"></button>
+        </div>
+      </section>
+
+      <!-- PRODUCT SECTION -->
+      <section class="products-section" id="products">
+        <div class="products-header">
+          <div class="section-heading">
+            <h2>VÅR KOLLEKTION</h2>
+
+            <p>
+              Noggrant utvalda produkter för ett hem som känns både vackert och
+              personligt.
+            </p>
+          </div>
+
+          <div class="products-controls">
+            <!-- CATEGORY FILTER-->
+            <div class="filter-container">
+              <label for="categoryFilter"> Kategori: </label>
+
+              <select id="categoryFilter">
+                <option value="all">Alla produkter</option>
+                <option value="furniture">Möbler</option>
+                <option value="home-decoration">Heminredning</option>
+                <option value="kitchen-accessories">Kökstillbehör</option>
+              </select>
+            </div>
+
+            <!-- SORT -->
+            <div class="sort-container">
+              <label for="sortProducts"> Sortera efter: </label>
+
+              <select id="sortProducts">
+                <option value="default">Standard</option>
+                <option value="price-low">Pris: Lägst först</option>
+                <option value="price-high">Pris: Högst först</option>
+                <option value="name-asc">Namn: A–Ö</option>
+                <option value="name-desc">Namn: Ö–A</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Load and failmessages-->
+        <p id="loadingMessage" aria-live="polite">Produkterna laddas...</p>
+
+        <p id="errorMessage" role="alert"></p>
+
+        <!-- Products are placed here with JavaScript -->
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+
+      <!-- SHOPPING CARD -->
+      <section class="cart-section">
+        <h2>DIN VARUKORG</h2>
+
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-summary">
+          <p>
+            Totalsumma:
+            <span id="cartTotal">0,00 kr</span>
+          </p>
+
+          <button id="checkoutButtoon" type="button">
+            Slutför beställning
+          </button>
+        </div>
+      </section>
+
+      <!-- ABOUT US -->
+      <section class="about-section" id="about">
+        <div class="about-image">
+          <img src="" alt="Inredning från SIENTO" />
+        </div>
+
+        <div class="about-content">
+          <h2>OM OSS</h2>
+
+          <p>
+            SIENTO grundades 2025 med en passion för tidlös design, naturliga
+            material och hållbar kvalitet. Vi skapar noggrant utvalda
+            inredningsprodukter som förenar skönhet, funktion och harmoni i
+            vardagen.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contact">
+      <div class="footer-brand">
+        <a href="#home" class="logo">
+          <span>SIENTO</span> <small>HEM & INREDNING</small>
+        </a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Handla</h3>
+
+        <a href="#products">Möbler</a>
+        <a href="#products">Heminredning</a>
+        <a href="#products">Kökstillbehör</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Information</h3>
+
+        <a href="#about">Om oss</a>
+        <a href="#contact">Kontakt</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Kontakt</h3>
+
+        <p>123 Furniture Street, Landskrona</p>
+        <p>info@siento.se</p>
+        <p>+46 70 123 45 67</p>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 SIENTO. Alla rättigheter förbehållna.</p>
+
+        <div>
+          <a href="#">Integritetspolicy</a>
+          <a href="#">Användarvillkor</a>
+        </div>
+      </div>
+    </footer>
+
     <script src="app.js"></script>
   </body>
 </html>
