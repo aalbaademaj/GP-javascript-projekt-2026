@@ -14,7 +14,6 @@
   --font-main: Arial, sans-serif;
 }
 
-
 /* =========================================
    2. RESET & GENERAL STYLES
 ========================================= */
@@ -59,9 +58,8 @@ ul {
   list-style: none;
 }
 
-
 /* =========================================
-   3. HEADER – MOBILE FIRST
+   3. HEADER 
 ========================================= */
 
 .header {
@@ -137,9 +135,8 @@ ul {
   align-items: center;
 }
 
-
 /* =========================================
-   4. HERO SECTION – MOBILE FIRST
+   4. HERO SECTION
 ========================================= */
 
 .hero {
@@ -149,18 +146,51 @@ ul {
   display: flex;
   align-items: center;
 
-  background-color: var(--color-light);
   position: relative;
+  overflow: hidden;
 }
 
+/* HERO SLIDES */
+
+.hero-slides {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-slide {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* DARK OVERLAY */
+
+.hero-slides::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(40, 25, 15, 0.35);
+}
+
+/* HERO CONTENT */
+
 .hero-content {
+  position: relative;
+  z-index: 1;
   max-width: 100%;
+  color: var(--color-white);
 }
 
 .hero-subtitle {
   font-size: 11px;
   letter-spacing: 3px;
-  color: var(--color-secondary);
+  color: var(--color-white);
   margin-bottom: 15px;
 }
 
@@ -168,16 +198,18 @@ ul {
   font-size: 32px;
   line-height: 1.2;
   font-weight: 500;
-  color: var(--color-primary);
+  color: var(--color-white);
   margin-bottom: 20px;
 }
 
 .hero-description {
   font-size: 14px;
   line-height: 1.8;
-  color: var(--color-text);
+  color: var(--color-white);
   margin-bottom: 25px;
 }
+
+/* HERO BUTTON */
 
 .hero-button {
   display: inline-flex;
@@ -206,6 +238,7 @@ ul {
   position: absolute;
   bottom: 25px;
   left: 20px;
+  z-index: 2;
 
   display: flex;
   gap: 10px;
@@ -215,16 +248,15 @@ ul {
   width: 25px;
   height: 3px;
   border: none;
-  background-color: var(--color-secondary);
+  background-color: var(--color-white);
 }
 
 .indicator.active {
   background-color: var(--color-primary);
 }
 
-
 /* =========================================
-   5. PRODUCTS SECTION – MOBILE FIRST
+   5. PRODUCTS SECTION 
 ========================================= */
 
 .products-section {
@@ -313,9 +345,8 @@ ul {
   margin-top: 25px;
 }
 
-
 /* =========================================
-   6. PRODUCT CARDS – MOBILE FIRST
+   6. PRODUCT CARDS 
 ========================================= */
 
 .product-card {
@@ -325,8 +356,9 @@ ul {
 
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
 
-  transition: transform 0.3s ease,
-              box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .product-card:hover {
@@ -429,9 +461,8 @@ ul {
   background-color: var(--color-text);
 }
 
-
 /* =========================================
-   7. SHOPPING CART – MOBILE FIRST
+   7. SHOPPING CART
 ========================================= */
 
 .cart-section {
@@ -514,9 +545,8 @@ ul {
   background-color: var(--color-text);
 }
 
-
 /* =========================================
-   8. ABOUT US – MOBILE FIRST
+   8. ABOUT US 
 ========================================= */
 
 .about-section {
@@ -534,7 +564,8 @@ ul {
 .about-image {
   width: 100%;
   min-height: 220px;
-
+  border-radius: 1rem;
+  border: solid 2px #3c2a20;
   background-color: var(--color-light);
   overflow: hidden;
 }
@@ -562,7 +593,6 @@ ul {
   line-height: 1.8;
   color: var(--color-text);
 }
-
 
 /* =========================================
    9. FOOTER – MOBILE FIRST
@@ -638,13 +668,11 @@ ul {
   color: var(--color-white);
 }
 
-
 /* =========================================
    10. DESKTOP – 768 PX AND ABOVE
 ========================================= */
 
 @media (min-width: 768px) {
-
   /* HEADER */
 
   .header {
@@ -689,7 +717,6 @@ ul {
     gap: 25px;
   }
 
-
   /* HERO */
 
   .hero {
@@ -713,7 +740,6 @@ ul {
     left: 8%;
     bottom: 30px;
   }
-
 
   /* PRODUCTS */
 
@@ -760,7 +786,6 @@ ul {
     gap: 20px;
   }
 
-
   /* PRODUCT CARDS */
 
   .product-image {
@@ -788,7 +813,6 @@ ul {
     font-size: 12px;
   }
 
-
   /* SHOPPING CART */
 
   .cart-section {
@@ -799,7 +823,6 @@ ul {
     max-width: 450px;
     margin-left: auto;
   }
-
 
   /* ABOUT US */
 
@@ -828,7 +851,6 @@ ul {
     font-size: 32px;
   }
 
-
   /* FOOTER */
 
   .footer {
@@ -843,16 +865,13 @@ ul {
     justify-content: space-between;
     align-items: center;
   }
-
 }
-
 
 /* =========================================
    11. LARGE DESKTOP
 ========================================= */
 
 @media (min-width: 1200px) {
-
   .hero {
     min-height: 520px;
     padding-left: 11%;
@@ -873,5 +892,4 @@ ul {
   .product-grid {
     gap: 22px;
   }
-
 }
