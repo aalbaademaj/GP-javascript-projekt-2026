@@ -5,8 +5,9 @@ let products = [];
 const productGridEl = document.getElementById('productGrid');
 const loadingMessageEl = document.getElementById('loadingMessage');
 const errorMessageEl = document.getElementById('errorMessage');
+const categoryFilterEl = document.getElementById('categoryFilter');
 
-// 1. Function for fetchting products from API
+// Function for fetchting products from API
 
 const fetchProducts = async () => {
   try {
@@ -21,7 +22,7 @@ const fetchProducts = async () => {
 
     const data = await response.json();
     products = data.products;
-    renderProducts();
+    filterProducts();
 
     console.log(products);
   } catch (error) {
@@ -34,12 +35,12 @@ const fetchProducts = async () => {
   }
 };
 
-// 2. Function to render all products
+// Function to render all products
 
-const renderProducts = () => {
+const renderProducts = (productsToRender) => {
   productGridEl.innerHTML = '';
 
-  products.forEach((product) => {
+  productsToRender.forEach((product) => {
     const productCard = document.createElement('article');
 
     productCard.classList.add('product-card');
@@ -73,4 +74,29 @@ const renderProducts = () => {
   });
 };
 
+// Function to filter products by category
+
+const filterProducts = () => {
+  const selectedCategory = categoryFilterEl.value;
+
+  let filteredProducts = products.filter((product) => {
+    return (
+      product.category === 'furniture' ||
+      product.category === 'home-decoration' ||
+      product.category === 'kitchen-accessories'
+    );
+  });
+
+  if (selectedCategory !== 'all') {
+    filteredProducts = filteredProducts.filter((product) => {
+      return product.category === selectedCategory;
+    });
+  }
+
+  renderProducts(filteredProducts);
+};
+
 fetchProducts();
+
+// Event listeners
+categoryFilterEl.addEventListener('change', filterProducts);
