@@ -6,6 +6,7 @@ const productGridEl = document.getElementById('productGrid');
 const loadingMessageEl = document.getElementById('loadingMessage');
 const errorMessageEl = document.getElementById('errorMessage');
 const categoryFilterEl = document.getElementById('categoryFilter');
+const sortProductsEl = document.getElementById('sortProducts');
 
 // Function for fetchting products from API
 
@@ -93,10 +94,31 @@ const filterProducts = () => {
     });
   }
 
-  renderProducts(filteredProducts);
+  const sortedProducts = sortProducts(filteredProducts);
+  renderProducts(sortedProducts);
+};
+
+// Function to sort products
+const sortProducts = (productsToSort) => {
+  const selectedSort = sortProductsEl.value;
+
+  let sortedProducts = [...productsToSort];
+
+  if (selectedSort === 'price-low') {
+    sortedProducts.sort((a, b) => a.price - b.price);
+  } else if (selectedSort === 'price-high') {
+    sortedProducts.sort((a, b) => b.price - a.price);
+  } else if (selectedSort === 'name-asc') {
+    sortedProducts.sort((a, b) => a.title.localeCompare(b.title, 'sv'));
+  } else if (selectedSort === 'name-desc') {
+    sortedProducts.sort((a, b) => b.title.localeCompare(a.title, 'sv'));
+  }
+
+  return sortedProducts;
 };
 
 fetchProducts();
 
 // Event listeners
 categoryFilterEl.addEventListener('change', filterProducts);
+sortProductsEl.addEventListener('change', filterProducts);
