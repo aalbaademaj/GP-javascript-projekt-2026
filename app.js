@@ -1,12 +1,24 @@
 const API_URL = 'https://dummyjson.com/products?limit=196';
 
 let products = [];
+let cart = [];
 
 const productGridEl = document.getElementById('productGrid');
 const loadingMessageEl = document.getElementById('loadingMessage');
 const errorMessageEl = document.getElementById('errorMessage');
 const categoryFilterEl = document.getElementById('categoryFilter');
 const sortProductsEl = document.getElementById('sortProducts');
+const cartItemsEl = document.getElementById('cartItems');
+const cartCountEl = document.getElementById('cartCount');
+const cartTotalEl = document.getElementById('cartTotal');
+const cartButtonEl = document.querySelector('.cart-button');
+const cartOverlayEl = document.getElementById('cartOverlay');
+const closeCartEl = document.getElementById('closeCart');
+const checkoutButtonEl = document.getElementById('checkoutButton');
+const confirmationOverlayEl = document.getElementById('confirmationOverlay');
+const continueShoppingButtonEl = document.getElementById(
+  'continueShoppingButton',
+);
 
 // Function for fetchting products from API
 
@@ -24,13 +36,11 @@ const fetchProducts = async () => {
     const data = await response.json();
     products = data.products;
     filterProducts();
-
-    console.log(products);
   } catch (error) {
     errorMessageEl.textContent =
       'Något gick fel när produkterna skulle hämtas.';
 
-    console.log(error);
+    console.error(error);
   } finally {
     loadingMessageEl.textContent = '';
   }
@@ -73,6 +83,173 @@ const renderProducts = (productsToRender) => {
 
     productGridEl.appendChild(productCard);
   });
+};
+
+// Function to render cart
+
+const renderCart = () => {
+  cartItemsEl.innerHTML = '';
+
+  if (cart.length === 0) {
+    cartItemsEl.innerHTML = `
+      <p class="empty-cart">Din varukorg är tom.</p>
+    `;
+  } else {
+    cart.forEach((product) => {
+      const cartItem = document.createElement('div');
+
+      cartItem.classList.add('cart-item');
+
+      cartItem.innerHTML = `
+        <div class="cart-item-info">
+          <h3>${product.title}</h3>
+          <p>Pris: ${product.price.toFixed(2)} USD</p>
+        </div>
+
+        <div class="cart-item-actions">
+          <button class="decrease-quantity" data-product-id="${product.id}">
+            -
+          </button>
+
+          <span>${product.quantity}</span>
+
+          <button class="increase-quantity" data-product-id="${product.id}">
+            +
+          </button>
+
+          <button class="remove-product" data-product-id="${product.id}">
+            Ta bort
+          </button>
+        </div>
+      `;
+
+      cartItemsEl.appendChild(cartItem);
+    });
+  }
+
+  // Calculate total quantity in cart
+  let totalQuantity = 0;
+
+  cart.forEach((product) => {
+    totalQuantity += product.quantity;
+  });
+
+  cartCountEl.textContent = totalQuantity;
+
+  // Calculate total price in cart
+  const total = calculateCartTotal();
+
+  cartTotalEl.textContent = `${total.toFixed(2)} USD`;
+};
+
+// Function to add products to cart
+
+const addToCart = (productId) => {
+  const selectedProduct = products.find((product) => {
+    return product.id === Number(productId);
+  });
+
+  if (!selectedProduct) {
+    return;
+  }
+
+  const existingProduct = cart.find((product) => {
+    return product.id === selectedProduct.id;
+  });
+
+  if (existingProduct) {
+    existingProduct.quantity++;
+  } else {
+    cart.push({
+      ...selectedProduct,
+      quantity: 1,
+    });
+  }
+  renderCart();
+};
+
+// Function to increase product quantity
+
+const increaseQuantity = (productId) => {
+  const selectedProduct = cart.find((product) => {
+    return product.id === Number(productId);
+  });
+
+  if (selectedProduct) {
+    selectedProduct.quantity++;
+  }
+
+  renderCart();
+};
+
+// Function to decrease product quantity
+
+const decreaseQuantity = (productId) => {
+  const selectedProduct = cart.find((product) => {
+    return product.id === Number(productId);
+  });
+
+  if (!selectedProduct) {
+    return;
+  }
+
+  if (selectedProduct.quantity > 1) {
+    selectedProduct.quantity--;
+  } else {
+    cart = cart.filter((product) => {
+      return product.id !== Number(productId);
+    });
+  }
+
+  renderCart();
+};
+
+// Function to remove product from cart
+
+const removeProduct = (productId) => {
+  cart = cart.filter((product) => {
+    return product.id !== Number(productId);
+  });
+
+  renderCart();
+};
+
+// Function to complete order
+const checkout = () => {
+  if (cart.length === 0) {
+    cartItemsEl.innerHTML = `
+      <p class="empty-cart">
+        Din varukorg är tom. Lägg till produkter innan du beställer.
+      </p>
+    `;
+    return;
+  }
+
+  cart = [];
+
+  renderCart();
+
+  cartOverlayEl.classList.remove('active');
+
+  showConfirmation();
+};
+
+// Function to calculate total price:
+
+const calculateCartTotal = () => {
+  let total = 0;
+
+  cart.forEach((product) => {
+    total += product.price * product.quantity;
+  });
+
+  return total;
+};
+
+// Function to show order confirmation
+
+const showConfirmation = () => {
+  confirmationOverlayEl.classList.add('active');
 };
 
 // Function to filter products by category
@@ -122,3 +299,46 @@ fetchProducts();
 // Event listeners
 categoryFilterEl.addEventListener('change', filterProducts);
 sortProductsEl.addEventListener('change', filterProducts);
+
+productGridEl.addEventListener('click', (event) => {
+  const button = event.target.closest('.add-to-cart');
+
+  if (button) {
+    const productId = button.dataset.productId;
+
+    addToCart(productId);
+  }
+});
+
+// Open cart
+cartButtonEl.addEventListener('click', () => {
+  cartOverlayEl.classList.add('active');
+});
+
+// Close cart
+closeCartEl.addEventListener('click', () => {
+  cartOverlayEl.classList.remove('active');
+});
+
+// Close cart when clicking outside
+cartOverlayEl.addEventListener('click', (event) => {
+  if (event.target === cartOverlayEl) {
+    cartOverlayEl.classList.remove('active');
+  }
+});
+
+cartItemsEl.addEventListener('click', (event) => {
+  const productId = event.target.dataset.productId;
+
+  if (event.target.classList.contains('increase-quantity')) {
+    increaseQuantity(productId);
+  } else if (event.target.classList.contains('decrease-quantity')) {
+    decreaseQuantity(productId);
+  } else if (event.target.classList.contains('remove-product')) {
+    removeProduct(productId);
+  }
+});
+checkoutButtonEl.addEventListener('click', checkout);
+continueShoppingButtonEl.addEventListener('click', () => {
+  confirmationOverlayEl.classList.remove('active');
+});

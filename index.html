@@ -47,14 +47,14 @@
         <div class="hero-slides">
           <div class="hero-slide active">
             <img
-              src="/images/hero-1.png"
+              src="images/hero-1.png"
               alt="Elegant vardagsrum med beige soffa"
             />
           </div>
 
           <div class="hero-slide">
             <img
-              src="/images/hero-2.png"
+              src="images/hero-2.png"
               alt="Skandinavisk inredning i varma toner"
             />
           </div>
@@ -141,20 +141,57 @@
         <div class="product-grid" id="productGrid"></div>
       </section>
 
-      <!-- SHOPPING CARD -->
-      <section class="cart-section">
-        <h2>DIN VARUKORG</h2>
+      <!-- SHOPPING CART MODAL -->
+      <div class="cart-overlay" id="cartOverlay">
+        <section class="cart-modal">
+          <div class="cart-header">
+            <h2>DIN VARUKORG</h2>
 
-        <div class="cart-items" id="cartItems"></div>
-        <div class="cart-summary">
-          <p>
-            Totalsumma:
-            <span id="cartTotal">0,00 kr</span>
-          </p>
+            <button
+              class="close-cart"
+              id="closeCart"
+              aria-label="Stäng varukorgen"
+            >
+              &times;
+            </button>
+          </div>
 
-          <button id="checkoutButton" type="button">Slutför beställning</button>
+          <div class="cart-items" id="cartItems"></div>
+
+          <div class="cart-summary">
+            <p>
+              Totalsumma:
+              <span id="cartTotal">0,00 USD</span>
+            </p>
+
+            <button id="checkoutButton" type="button">
+              Slutför beställning
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- ORDER CONFIRMATION MODAL -->
+      <div class="confirmation-overlay" id="confirmationOverlay">
+        <div
+          class="confirmation-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="confirmationTitle"
+        >
+          <div class="confirmation-icon">
+            <i class="fa-solid fa-check"></i>
+          </div>
+
+          <h2 id="confirmationTitle">Tack för din beställning!</h2>
+
+          <p>Din beställning har registrerats.</p>
+
+          <button id="continueShoppingButton" type="button">
+            Fortsätt handla
+          </button>
         </div>
-      </section>
+      </div>
 
       <!-- ABOUT US -->
       <section class="about-section" id="about">
