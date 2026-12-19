@@ -27,12 +27,7 @@
         </ul>
       </nav>
 
-      <div class="header-actions">
-        <button class="icon-button" aria-label="Favorites">
-          <i class="fa-regular fa-heart"></i>
-        </button>
-
-        <button class="icon-button cart-button" aria-label="Shopping cart">
+        <button class="icon-button cart-button" aria-label="Varukorg">
           <i class="fa-solid fa-cart-shopping"></i>
           <span class="cart-count" id="cartCount">0</span>
         </button>
@@ -173,7 +168,12 @@
 
       <!-- ORDER CONFIRMATION MODAL -->
       <div class="confirmation-overlay" id="confirmationOverlay">
-        <div class="confirmation-modal">
+        <div
+          class="confirmation-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="confirmationTitle"
+        >
           <div class="confirmation-icon">
             <i class="fa-solid fa-check"></i>
           </div>
@@ -191,7 +191,7 @@
       <!-- ABOUT US -->
       <section class="about-section" id="about">
         <div class="about-image">
-          <img src="/images/about-us.jpeg" alt="Inredning från SIENTO" />
+          <img src="images/about-us.jpeg" alt="Inredning från SIENTO" />
         </div>
 
         <div class="about-content">

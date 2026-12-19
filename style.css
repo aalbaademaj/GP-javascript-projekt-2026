@@ -381,28 +381,6 @@ ul {
   object-fit: cover;
 }
 
-/* FAVORITE BUTTON */
-
-.favorite-button {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-
-  width: 35px;
-  height: 35px;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  border: none;
-  border-radius: 50%;
-  background-color: var(--color-white);
-
-  color: var(--color-primary);
-  font-size: 16px;
-}
-
 /* PRODUCT INFORMATION */
 
 .product-info {
@@ -464,14 +442,6 @@ ul {
 /* =========================================
    7. SHOPPING CART
 ========================================= */
-
-.cart-section h2 {
-  font-size: 25px;
-  font-weight: 500;
-  letter-spacing: 1px;
-  color: var(--color-primary);
-  margin-bottom: 25px;
-}
 
 /* CART ITEMS */
 
@@ -600,6 +570,78 @@ ul {
 
 #checkoutButton:hover {
   background-color: var(--color-text);
+}
+
+/* ORDER CONFIRMATION MODAL */
+
+.confirmation-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.confirmation-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.confirmation-modal {
+  background-color: #f8f5f0;
+  padding: 40px;
+  width: 90%;
+  max-width: 450px;
+  text-align: center;
+  border-radius: 4px;
+}
+
+.confirmation-icon {
+  width: 60px;
+  height: 60px;
+  background-color: #6b4b3e;
+  color: #ffffff;
+  border-radius: 50%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin: 0 auto 20px;
+  font-size: 24px;
+}
+
+.confirmation-modal h2 {
+  color: #2f2925;
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.confirmation-modal p {
+  color: #6b4b3e;
+  margin-bottom: 25px;
+}
+
+.confirmation-modal button {
+  background-color: #6b4b3e;
+  color: #ffffff;
+  border: none;
+  padding: 13px 25px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.confirmation-modal button:hover {
+  background-color: #4d352c;
 }
 
 /* =========================================
@@ -902,78 +944,6 @@ ul {
 
   .about-content h2 {
     font-size: 32px;
-  }
-
-  /* ORDER CONFIRMATION MODAL */
-
-  .confirmation-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    z-index: 1000;
-    opacity: 0;
-    visibility: hidden;
-  }
-
-  .confirmation-overlay.active {
-    opacity: 1;
-    visibility: visible;
-  }
-
-  .confirmation-modal {
-    background-color: #f8f5f0;
-    padding: 40px;
-    width: 90%;
-    max-width: 450px;
-    text-align: center;
-    border-radius: 4px;
-  }
-
-  .confirmation-icon {
-    width: 60px;
-    height: 60px;
-    background-color: #6b4b3e;
-    color: #ffffff;
-    border-radius: 50%;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    margin: 0 auto 20px;
-    font-size: 24px;
-  }
-
-  .confirmation-modal h2 {
-    color: #2f2925;
-    font-size: 24px;
-    margin-bottom: 12px;
-  }
-
-  .confirmation-modal p {
-    color: #6b4b3e;
-    margin-bottom: 25px;
-  }
-
-  .confirmation-modal button {
-    background-color: #6b4b3e;
-    color: #ffffff;
-    border: none;
-    padding: 13px 25px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-  }
-
-  .confirmation-modal button:hover {
-    background-color: #4d352c;
   }
 
   /* FOOTER */

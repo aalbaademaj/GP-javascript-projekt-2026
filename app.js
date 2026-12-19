@@ -299,8 +299,6 @@ const sortProducts = (productsToSort) => {
   return sortedProducts;
 };
 
-fetchProducts();
-
 // Event listeners
 categoryFilterEl.addEventListener('change', filterProducts);
 sortProductsEl.addEventListener('change', filterProducts);
@@ -347,3 +345,5 @@ checkoutButtonEl.addEventListener('click', checkout);
 continueShoppingButtonEl.addEventListener('click', () => {
   confirmationOverlayEl.classList.remove('active');
 });
+
+fetchProducts();
