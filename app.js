@@ -38,7 +38,7 @@ const fetchProducts = async () => {
     filterProducts();
   } catch (error) {
     errorMessageEl.textContent =
-      'Något gick fel när produkterna skulle hämtas.';
+      'Vi kunde tyvärr inte hämta produkterna. Försök igen senare.';
 
     console.error(error);
   } finally {
@@ -50,6 +50,11 @@ const fetchProducts = async () => {
 
 const renderProducts = (productsToRender) => {
   productGridEl.innerHTML = '';
+
+  if (productsToRender.length === 0) {
+    productGridEl.innerHTML = `<p>Inga produkter hittades.</p>`;
+    return;
+  }
 
   productsToRender.forEach((product) => {
     const productCard = document.createElement('article');
