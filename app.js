@@ -2,6 +2,7 @@ const API_URL = 'https://dummyjson.com/products?limit=196';
 
 let products = [];
 let cart = [];
+let currentSlide = 0;
 
 const productGridEl = document.getElementById('productGrid');
 const loadingMessageEl = document.getElementById('loadingMessage');
@@ -21,6 +22,8 @@ const continueShoppingButtonEl = document.getElementById(
 );
 const menuToggleEl = document.getElementById('menuToggle');
 const navigationEl = document.querySelector('.navigation');
+const heroSlides = document.querySelectorAll('.hero-slide');
+const heroIndicators = document.querySelectorAll('.indicator');
 
 // Function for fetchting products from API
 
@@ -174,6 +177,36 @@ const addToCart = (productId) => {
   }
   renderCart();
 };
+
+// Function to change hero slide
+const showSlide = (slideIndex) => {
+  heroSlides.forEach((slide) => {
+    slide.classList.remove('active');
+  });
+
+  heroIndicators.forEach((indicator) => {
+    indicator.classList.remove('active');
+  });
+
+  heroSlides[slideIndex].classList.add('active');
+  heroIndicators[slideIndex].classList.add('active');
+
+  currentSlide = slideIndex;
+};
+
+// Function to automatically change hero slide
+const nextSlide = () => {
+  currentSlide++;
+
+  if (currentSlide === heroSlides.length) {
+    currentSlide = 0;
+  }
+
+  showSlide(currentSlide);
+};
+
+// Change slide every 5 seconds
+setInterval(nextSlide, 5000);
 
 // Function to increase product quantity
 
@@ -355,6 +388,11 @@ navigationEl.addEventListener('click', (event) => {
     navigationEl.classList.remove('active');
     menuToggleEl.setAttribute('aria-expanded', 'false');
   }
+});
+heroIndicators.forEach((indicator, index) => {
+  indicator.addEventListener('click', () => {
+    showSlide(index);
+  });
 });
 
 fetchProducts();
