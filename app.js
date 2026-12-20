@@ -19,6 +19,8 @@ const confirmationOverlayEl = document.getElementById('confirmationOverlay');
 const continueShoppingButtonEl = document.getElementById(
   'continueShoppingButton',
 );
+const menuToggleEl = document.getElementById('menuToggle');
+const navigationEl = document.querySelector('.navigation');
 
 // Function for fetchting products from API
 
@@ -344,6 +346,15 @@ cartItemsEl.addEventListener('click', (event) => {
 checkoutButtonEl.addEventListener('click', checkout);
 continueShoppingButtonEl.addEventListener('click', () => {
   confirmationOverlayEl.classList.remove('active');
+});
+menuToggleEl.addEventListener('click', () => {
+  navigationEl.classList.toggle('active');
+});
+navigationEl.addEventListener('click', (event) => {
+  if (event.target.closest('a')) {
+    navigationEl.classList.remove('active');
+    menuToggleEl.setAttribute('aria-expanded', 'false');
+  }
 });
 
 fetchProducts();

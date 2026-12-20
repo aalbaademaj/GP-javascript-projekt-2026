@@ -66,6 +66,7 @@ ul {
   width: 100%;
   padding: 15px 20px;
   background-color: var(--color-background);
+  position: relative;
 
   display: flex;
   justify-content: space-between;
@@ -97,6 +98,24 @@ ul {
 
 .navigation {
   display: none;
+  position: absolute;
+  top: 100%;
+  right: 20px;
+  background-color: var(--color-white);
+  padding: 15px 25px;
+  border-radius: 5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+.navigation.active {
+  display: block;
+}
+
+.navigation ul {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
 }
 
 /* HEADER ICONS */
@@ -113,6 +132,12 @@ ul {
   border: none;
   font-size: 19px;
   color: var(--color-primary);
+}
+
+/* MENU TOGGLE */
+
+.menu-toggle {
+  display: flex;
 }
 
 /* CART COUNTER */
@@ -788,10 +813,15 @@ ul {
 
   .navigation {
     display: block;
+    position: static;
+    padding: 0;
+    background: none;
+    box-shadow: none;
   }
 
   .navigation ul {
     display: flex;
+    flex-direction: row;
     align-items: center;
     gap: 35px;
   }
@@ -814,6 +844,10 @@ ul {
 
   .header-actions {
     gap: 25px;
+  }
+
+  .menu-toggle {
+    display: none;
   }
 
   /* HERO */
