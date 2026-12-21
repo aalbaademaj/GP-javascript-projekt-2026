@@ -515,6 +515,57 @@ ul {
   gap: 15px;
 }
 
+/* CART ITEM */
+
+.cart-item {
+  padding: 18px;
+  background-color: var(--color-white);
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cart-item-info h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 5px;
+}
+
+.cart-item-info p {
+  font-size: 13px;
+  color: var(--color-secondary);
+}
+
+/* CART ITEM ACTIONS */
+
+.cart-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cart-item-actions button {
+  border: none;
+  border-radius: 4px;
+  padding: 6px 11px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-size: 14px;
+}
+
+.cart-item-actions button:hover {
+  background-color: var(--color-text);
+}
+
+.cart-item-actions span {
+  font-size: 14px;
+  font-weight: 600;
+}
+
 /* EMPTY CART */
 
 .empty-cart {
@@ -531,25 +582,27 @@ ul {
 /* CART SUMMARY */
 
 .cart-summary {
-  margin-top: 25px;
-  padding: 20px;
-
+  margin-top: auto;
+  padding: 22px;
   background-color: var(--color-white);
-  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
 }
 
 .cart-summary p {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 15px;
 
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   margin-bottom: 20px;
 }
 
 #cartTotal {
   color: var(--color-primary);
+  white-space: nowrap;
 }
 
 /* CART MODAL */
@@ -618,7 +671,7 @@ ul {
 
 #checkoutButton {
   width: 100%;
-  padding: 14px;
+  padding: 15px;
 
   border: none;
   border-radius: 5px;
@@ -627,7 +680,8 @@ ul {
   color: var(--color-white);
 
   font-size: 14px;
-  letter-spacing: 1px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
 
   transition: background-color 0.3s ease;
 }
@@ -986,13 +1040,6 @@ ul {
     width: auto;
     padding: 10px 12px;
     font-size: 12px;
-  }
-
-  /* SHOPPING CART */
-
-  .cart-summary {
-    max-width: 450px;
-    margin-left: auto;
   }
 
   /* ABOUT US */

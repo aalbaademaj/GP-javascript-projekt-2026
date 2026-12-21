@@ -384,7 +384,11 @@ menuToggleEl.addEventListener('click', () => {
   navigationEl.classList.toggle('active');
 });
 navigationEl.addEventListener('click', (event) => {
-  if (event.target.closest('a')) {
+  const link = event.target.closest('a');
+
+  if (link) {
+    navigationEl.querySelector('.active')?.classList.remove('active');
+    link.classList.add('active');
     navigationEl.classList.remove('active');
     menuToggleEl.setAttribute('aria-expanded', 'false');
   }
