@@ -763,7 +763,7 @@ ul {
 }
 
 /* =========================================
-   8. ABOUT US 
+   8. ABOUT US
 ========================================= */
 
 .about-section {
@@ -780,37 +780,47 @@ ul {
 
 .about-image {
   width: 100%;
-  min-height: 220px;
-  border-radius: 1rem;
-  border: solid 2px #3c2a20;
-  background-color: var(--color-light);
+  aspect-ratio: 16 / 9;
+
+  border-radius: 10px;
+  border: 2px solid var(--color-primary);
+
   overflow: hidden;
 }
 
 .about-image img {
   width: 100%;
   height: 100%;
-  min-height: 220px;
   object-fit: cover;
 }
 
-/* ABOUT CONTENT */
+/* ABOUT TEXT */
 
-.about-content h2 {
+.about-text {
+  width: 100%;
+}
+
+.about-line {
+  display: block;
+  width: 50px;
+  height: 2px;
+  background-color: var(--color-primary);
+  margin-bottom: 12px;
+}
+
+.about-text h2 {
   font-size: 27px;
   font-weight: 500;
   letter-spacing: 1px;
-
   color: var(--color-primary);
-  margin-bottom: 15px;
+  margin-bottom: 10px;
 }
 
-.about-content p {
+.about-text p {
   font-size: 14px;
   line-height: 1.8;
   color: var(--color-text);
 }
-
 /* =========================================
    9. FOOTER – MOBILE FIRST
 ========================================= */
@@ -1045,27 +1055,32 @@ ul {
   /* ABOUT US */
 
   .about-section {
-    padding: 60px 6%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 60px 30px;
 
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: 50px;
+    gap: 40px;
   }
 
   .about-image {
-    min-height: 300px;
+    width: 100%;
   }
 
   .about-image img {
-    min-height: 300px;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
   }
 
-  .about-content {
-    max-width: 550px;
+  .about-text {
+    width: 100%;
+    max-width: 500px;
   }
 
-  .about-content h2 {
+  .about-text h2 {
     font-size: 32px;
   }
 
