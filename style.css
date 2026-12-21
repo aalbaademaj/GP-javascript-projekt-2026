@@ -66,7 +66,9 @@ ul {
   width: 100%;
   padding: 15px 20px;
   background-color: var(--color-background);
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 999;
 
   display: flex;
   justify-content: space-between;
@@ -306,11 +308,21 @@ ul {
 }
 
 .section-heading h2 {
-  font-size: 26px;
-  font-weight: 500;
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: bold;
   letter-spacing: 1px;
   color: var(--color-text);
   margin-bottom: 8px;
+}
+
+.section-heading h2::before {
+  content: '';
+  display: block;
+  width: 45px;
+  height: 2px;
+  background-color: var(--color-primary);
+  margin-bottom: 12px;
 }
 
 .section-heading p {
@@ -324,33 +336,45 @@ ul {
 .products-controls {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 15px;
 }
 
 .filter-container,
 .sort-container {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  align-items: center;
+  gap: 10px;
+
+  padding: 8px 12px;
+
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+
+.filter-container i,
+.sort-container i {
+  color: var(--color-secondary);
+  font-size: 13px;
 }
 
 .filter-container label,
 .sort-container label {
-  font-size: 13px;
-  color: var(--color-text);
+  font-size: 12px;
+  white-space: nowrap;
 }
 
 .filter-container select,
 .sort-container select {
   width: 100%;
-  padding: 12px;
+  padding: 5px;
 
-  border: 1px solid var(--color-border);
-  border-radius: 5px;
+  border: none;
+  outline: none;
 
-  background-color: var(--color-white);
+  background-color: transparent;
   color: var(--color-text);
-  font-size: 13px;
+  font-size: 12px;
 }
 
 /* LOADING AND ERROR MESSAGES */
@@ -386,6 +410,8 @@ ul {
   background-color: var(--color-white);
   border-radius: 8px;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
 
@@ -404,20 +430,24 @@ ul {
 .product-image {
   position: relative;
   width: 100%;
-  height: 240px;
+  height: 190px;
   overflow: hidden;
 }
 
 .product-image img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  transform: scale(1.2);
 }
 
 /* PRODUCT INFORMATION */
 
 .product-info {
   padding: 15px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .product-info h3 {
@@ -440,6 +470,7 @@ ul {
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
+  margin-top: auto;
 }
 
 .product-price {
@@ -885,14 +916,17 @@ ul {
   /* PRODUCTS */
 
   .products-section {
-    padding: 60px 5%;
+    margin: 30px 3%;
+    padding: 40px 30px;
+    background-color: #d0c2b53c;
+    border-radius: 8px;
   }
 
   .products-header {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    gap: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
   }
 
   .section-heading {
@@ -904,6 +938,7 @@ ul {
   }
 
   .products-controls {
+    display: flex;
     flex-direction: row;
     align-items: center;
     gap: 15px;
@@ -913,24 +948,23 @@ ul {
   .sort-container {
     flex-direction: row;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
 
   .filter-container select,
   .sort-container select {
-    width: auto;
-    min-width: 150px;
+    width: 150px;
   }
 
   .product-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
   }
 
   /* PRODUCT CARDS */
 
   .product-image {
-    height: 190px;
+    height: 180px;
   }
 
   .product-info {
@@ -1023,10 +1057,49 @@ ul {
   }
 
   .products-section {
-    padding: 65px 6%;
+    padding: 50px 35px;
   }
 
   .product-grid {
-    gap: 22px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* PRODUCTS SECTION */
+
+  .products-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .section-heading {
+    max-width: 480px;
+  }
+
+  .section-heading h2 {
+    font-size: 30px;
+  }
+
+  .products-controls {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+  }
+
+  .filter-container,
+  .sort-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .filter-container select,
+  .sort-container select {
+    width: 125px;
   }
 }
