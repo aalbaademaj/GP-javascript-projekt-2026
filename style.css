@@ -1060,19 +1060,21 @@ ul {
     padding: 60px 30px;
 
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.1fr 0.9fr;
     align-items: center;
     gap: 40px;
   }
 
   .about-image {
     width: 100%;
+    max-width: 680px;
+    aspect-ratio: 2 / 1;
   }
 
   .about-image img {
     width: 100%;
-    height: auto;
-    object-fit: contain;
+    height: 100%;
+    object-fit: cover;
   }
 
   .about-text {
