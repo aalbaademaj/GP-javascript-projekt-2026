@@ -31,6 +31,7 @@ const fetchProducts = async () => {
   try {
     loadingMessageEl.textContent = 'Produkterna laddas...';
     errorMessageEl.textContent = '';
+    productGridEl.innerHTML = '';
 
     const response = await fetch(API_URL);
 
@@ -40,8 +41,12 @@ const fetchProducts = async () => {
 
     const data = await response.json();
     products = data.products;
+    if (!products || products.length === 0) {
+      throw new Error('Inga produkter kunde hämtas från API:et.');
+    }
     filterProducts();
   } catch (error) {
+    productGridEl.innerHTML = '';
     errorMessageEl.textContent =
       'Vi kunde tyvärr inte hämta produkterna. Försök igen senare.';
 
@@ -83,7 +88,7 @@ const renderProducts = (productsToRender) => {
             ${product.price.toFixed(2)} USD
           </span>
 
-          <button class="add-to-cart" data-product-id="${product.id}">
+          <button type="button" class="add-to-cart" data-product-id="${product.id}">
             <i class="fa-solid fa-cart-plus"></i>
             Lägg i varukorg
           </button>
@@ -117,17 +122,17 @@ const renderCart = () => {
         </div>
 
         <div class="cart-item-actions">
-          <button class="decrease-quantity" data-product-id="${product.id}">
+          <button type="button" class="decrease-quantity" data-product-id="${product.id}">
             -
           </button>
 
           <span>${product.quantity}</span>
 
-          <button class="increase-quantity" data-product-id="${product.id}">
+          <button type="button" class="increase-quantity" data-product-id="${product.id}">
             +
           </button>
 
-          <button class="remove-product" data-product-id="${product.id}">
+          <button type="button" class="remove-product" data-product-id="${product.id}">
             Ta bort
           </button>
         </div>
@@ -180,6 +185,13 @@ const addToCart = (productId) => {
 
 // Function to change hero slide
 const showSlide = (slideIndex) => {
+  if (
+    slideIndex < 0 ||
+    slideIndex >= heroSlides.length ||
+    slideIndex >= heroIndicators.length
+  ) {
+    return;
+  }
   heroSlides.forEach((slide) => {
     slide.classList.remove('active');
   });
@@ -366,6 +378,11 @@ cartOverlayEl.addEventListener('click', (event) => {
 });
 
 cartItemsEl.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-product-id]');
+
+  if (!button) {
+    return;
+  }
   const productId = event.target.dataset.productId;
 
   if (event.target.classList.contains('increase-quantity')) {
@@ -381,7 +398,9 @@ continueShoppingButtonEl.addEventListener('click', () => {
   confirmationOverlayEl.classList.remove('active');
 });
 menuToggleEl.addEventListener('click', () => {
-  navigationEl.classList.toggle('active');
+  const isOpen = navigationEl.classList.toggle('active');
+
+  menuToggleEl.setAttribute('aria-expanded', isOpen);
 });
 navigationEl.addEventListener('click', (event) => {
   const link = event.target.closest('a');
