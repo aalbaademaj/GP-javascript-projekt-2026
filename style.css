@@ -620,7 +620,8 @@ ul {
 
   background-color: rgba(0, 0, 0, 0.5);
 
-  justify-content: flex-end;
+  justify-content: center;
+  align-items: center;
 }
 
 .cart-overlay.active {
@@ -1051,6 +1052,19 @@ ul {
     width: auto;
     padding: 10px 12px;
     font-size: 12px;
+  }
+
+  .cart-overlay {
+    justify-content: center;
+    align-items: center;
+  }
+
+  .cart-modal {
+    width: 90%;
+    max-width: 600px;
+    height: auto;
+    max-height: 80vh;
+    border-radius: 10px;
   }
 
   /* ABOUT US */
