@@ -116,6 +116,8 @@ const renderCart = () => {
       cartItem.classList.add('cart-item');
 
       cartItem.innerHTML = `
+        <img src="${product.thumbnail}" alt="${product.title}" class="cart-item-image">
+
         <div class="cart-item-info">
           <h3>${product.title}</h3>
           <p>Pris: ${product.price.toFixed(2)} USD</p>
