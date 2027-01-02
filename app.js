@@ -1,3 +1,5 @@
+// API URL, global variables and DOM element references.
+// These variables store data and connect JavaScript to HTML elements.
 const API_URL = 'https://dummyjson.com/products?limit=196';
 
 let products = [];
@@ -25,8 +27,9 @@ const navigationEl = document.querySelector('.navigation');
 const heroSlides = document.querySelectorAll('.hero-slide');
 const heroIndicators = document.querySelectorAll('.indicator');
 
+// -------------------------------------------------------------
 // Function for fetchting products from API
-
+// -------------------------------------------------------------
 const fetchProducts = async () => {
   try {
     loadingMessageEl.textContent = 'Produkterna laddas...';
@@ -56,8 +59,9 @@ const fetchProducts = async () => {
   }
 };
 
+// -------------------------------------------------------------
 // Function to render all products
-
+// -------------------------------------------------------------
 const renderProducts = (productsToRender) => {
   productGridEl.innerHTML = '';
 
@@ -100,8 +104,9 @@ const renderProducts = (productsToRender) => {
   });
 };
 
+// -------------------------------------------------------------
 // Function to render cart
-
+// -------------------------------------------------------------
 const renderCart = () => {
   cartItemsEl.innerHTML = '';
 
@@ -159,9 +164,12 @@ const renderCart = () => {
   cartTotalEl.textContent = `${total.toFixed(2)} USD`;
 };
 
+// -------------------------------------------------------------
 // Function to add products to cart
+// -------------------------------------------------------------
 
 const addToCart = (productId) => {
+  // Find produkt in produktarray with find(finds the first element)
   const selectedProduct = products.find((product) => {
     return product.id === Number(productId);
   });
@@ -170,6 +178,7 @@ const addToCart = (productId) => {
     return;
   }
 
+  // Control if the product already exists in shopping cart
   const existingProduct = cart.find((product) => {
     return product.id === selectedProduct.id;
   });
@@ -178,6 +187,7 @@ const addToCart = (productId) => {
     existingProduct.quantity++;
   } else {
     cart.push({
+      // Spread syntax(copy from one object to another)
       ...selectedProduct,
       quantity: 1,
     });
@@ -185,7 +195,9 @@ const addToCart = (productId) => {
   renderCart();
 };
 
+// -------------------------------------------------------------
 // Function to change hero slide
+// -------------------------------------------------------------
 const showSlide = (slideIndex) => {
   if (
     slideIndex < 0 ||
@@ -208,7 +220,9 @@ const showSlide = (slideIndex) => {
   currentSlide = slideIndex;
 };
 
+// -------------------------------------------------------------
 // Function to automatically change hero slide
+// -------------------------------------------------------------
 const nextSlide = () => {
   currentSlide++;
 
@@ -222,8 +236,9 @@ const nextSlide = () => {
 // Change slide every 5 seconds
 setInterval(nextSlide, 5000);
 
+// -------------------------------------------------------------
 // Function to increase product quantity
-
+// -------------------------------------------------------------
 const increaseQuantity = (productId) => {
   const selectedProduct = cart.find((product) => {
     return product.id === Number(productId);
@@ -236,8 +251,9 @@ const increaseQuantity = (productId) => {
   renderCart();
 };
 
+// -------------------------------------------------------------
 // Function to decrease product quantity
-
+// -------------------------------------------------------------
 const decreaseQuantity = (productId) => {
   const selectedProduct = cart.find((product) => {
     return product.id === Number(productId);
@@ -258,8 +274,9 @@ const decreaseQuantity = (productId) => {
   renderCart();
 };
 
+// -------------------------------------------------------------
 // Function to remove product from cart
-
+// -------------------------------------------------------------
 const removeProduct = (productId) => {
   cart = cart.filter((product) => {
     return product.id !== Number(productId);
@@ -268,7 +285,9 @@ const removeProduct = (productId) => {
   renderCart();
 };
 
+// -------------------------------------------------------------
 // Function to complete order
+// -------------------------------------------------------------
 const checkout = () => {
   if (cart.length === 0) {
     cartItemsEl.innerHTML = `
@@ -288,8 +307,9 @@ const checkout = () => {
   showConfirmation();
 };
 
+// -------------------------------------------------------------
 // Function to calculate total price:
-
+// -------------------------------------------------------------
 const calculateCartTotal = () => {
   let total = 0;
 
@@ -300,14 +320,16 @@ const calculateCartTotal = () => {
   return total;
 };
 
+// -------------------------------------------------------------
 // Function to show order confirmation
-
+// -------------------------------------------------------------
 const showConfirmation = () => {
   confirmationOverlayEl.classList.add('active');
 };
 
+// -------------------------------------------------------------
 // Function to filter products by category
-
+// -------------------------------------------------------------
 const filterProducts = () => {
   const selectedCategory = categoryFilterEl.value;
 
@@ -329,7 +351,9 @@ const filterProducts = () => {
   renderProducts(sortedProducts);
 };
 
+// -------------------------------------------------------------
 // Function to sort products
+// -------------------------------------------------------------
 const sortProducts = (productsToSort) => {
   const selectedSort = sortProductsEl.value;
 
@@ -348,7 +372,10 @@ const sortProducts = (productsToSort) => {
   return sortedProducts;
 };
 
+// -------------------------------------------------------------
 // Event listeners
+// -------------------------------------------------------------
+// Filter and sort change listeners
 categoryFilterEl.addEventListener('change', filterProducts);
 sortProductsEl.addEventListener('change', filterProducts);
 
@@ -373,12 +400,14 @@ closeCartEl.addEventListener('click', () => {
 });
 
 // Close cart when clicking outside
+// Event holds info about which element user clicked on
 cartOverlayEl.addEventListener('click', (event) => {
   if (event.target === cartOverlayEl) {
     cartOverlayEl.classList.remove('active');
   }
 });
 
+// All shopping cart buttons action
 cartItemsEl.addEventListener('click', (event) => {
   const button = event.target.closest('button[data-product-id]');
 
@@ -395,15 +424,23 @@ cartItemsEl.addEventListener('click', (event) => {
     removeProduct(productId);
   }
 });
+
+// Order att checkout
 checkoutButtonEl.addEventListener('click', checkout);
+
+// Button after ordered
 continueShoppingButtonEl.addEventListener('click', () => {
   confirmationOverlayEl.classList.remove('active');
 });
+
+// Open and close navigation menu
 menuToggleEl.addEventListener('click', () => {
   const isOpen = navigationEl.classList.toggle('active');
 
   menuToggleEl.setAttribute('aria-expanded', isOpen);
 });
+
+// Navigation menu links click
 navigationEl.addEventListener('click', (event) => {
   const link = event.target.closest('a');
 
@@ -414,6 +451,8 @@ navigationEl.addEventListener('click', (event) => {
     menuToggleEl.setAttribute('aria-expanded', 'false');
   }
 });
+
+// Go through every indicator and add click event
 heroIndicators.forEach((indicator, index) => {
   indicator.addEventListener('click', () => {
     showSlide(index);
